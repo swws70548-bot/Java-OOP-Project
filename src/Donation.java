@@ -4,9 +4,9 @@ public class Donation {
     private int amount;
 
     public Donation(Donor donor, Charity charity, int amount) {
-        this.donor = donor;
-        this.charity = charity;
-        this.amount = amount;
+        setDonor(donor);
+        setCharity(charity);
+        setAmount(amount);
     }
 
     public Donor getDonor() {
@@ -14,6 +14,9 @@ public class Donation {
     }
 
     public void setDonor(Donor donor) {
+        if (donor == null) {
+            throw new IllegalArgumentException("Donor is required");
+        }
         this.donor = donor;
     }
 
@@ -22,6 +25,9 @@ public class Donation {
     }
 
     public void setCharity(Charity charity) {
+        if (charity == null) {
+            throw new IllegalArgumentException("Charity is required");
+        }
         this.charity = charity;
     }
 
@@ -30,12 +36,35 @@ public class Donation {
     }
 
     public void setAmount(int amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Amount must be positive");
+        }
         this.amount = amount;
     }
 
     public void printInfo() {
-        donor.printInfo();
-        charity.printInfo();
-        System.out.println("Amount: " + amount + " KZT");
+        System.out.println(this);
+    }
+
+    @Override
+    public String toString() {
+        return donor + " donated to " + charity + ": " + amount + " KZT";
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
+        Donation other = (Donation) obj;
+        return donor.equals(other.donor) && charity.equals(other.charity) && amount == other.amount;
+    }
+
+    @Override
+    public int hashCode() {
+        int result = donor.hashCode();
+        result = 31 * result + charity.hashCode();
+        result = 31 * result + amount;
+        return result;
     }
 }
