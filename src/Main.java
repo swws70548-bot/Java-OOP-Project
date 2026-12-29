@@ -10,18 +10,30 @@ public class Main {
         Donation donation1 = new Donation(donor1, charity1, 5000);
         Donation donation2 = new Donation(donor2, charity2, 3000);
         Donation donation3 = new Donation(donor3, charity2, 2000);
+        Donation donation4 = new MonthlyDonation(donor1, charity2, 1000);
 
-        donation1.printInfo();
-        System.out.println();
-        donation2.printInfo();
-        System.out.println();
+        Donation[] donations = {donation1, donation2, donation3, donation4};
+        DonationList list = new DonationList(donations);
 
-        if (donation1.getAmount() > donation2.getAmount()) {
-            System.out.println(donor1.getName() + " donated more.");
-        } else if (donation1.getAmount() < donation2.getAmount()) {
-            System.out.println(donor2.getName() + " donated more.");
+        System.out.println("Donations by amount:");
+        for (Donation donation : list.sortByAmount()) {
+            donation.printInfo();
+        }
+
+        System.out.println();
+        System.out.println("Donations to " + charity2.getName() + ":");
+        for (Donation donation : list.filterByCharity(charity2)) {
+            donation.printInfo();
+        }
+
+        System.out.println();
+        String name = "Erkin";
+        System.out.println("Search for " + name + ":");
+        Donation found = list.findByDonorName(name);
+        if (found != null) {
+            found.printInfo();
         } else {
-            System.out.println("Both donors donated the same amount.");
+            System.out.println("Donation not found.");
         }
     }
 }
