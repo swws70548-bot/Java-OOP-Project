@@ -11,7 +11,7 @@ public class Donor {
         return name;
     }
 
-    public void setName(String name) {
+    public final void setName(String name) {
         if (name == null || name.length() == 0) {
             throw new IllegalArgumentException("Donor name is required");
         }
@@ -22,7 +22,7 @@ public class Donor {
         return city;
     }
 
-    public void setCity(String city) {
+    public final void setCity(String city) {
         if (city == null || city.length() == 0) {
             throw new IllegalArgumentException("City is required");
         }

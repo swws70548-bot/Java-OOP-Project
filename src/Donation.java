@@ -13,7 +13,7 @@ public class Donation {
         return donor;
     }
 
-    public void setDonor(Donor donor) {
+    public final void setDonor(Donor donor) {
         if (donor == null) {
             throw new IllegalArgumentException("Donor is required");
         }
@@ -24,7 +24,7 @@ public class Donation {
         return charity;
     }
 
-    public void setCharity(Charity charity) {
+    public final void setCharity(Charity charity) {
         if (charity == null) {
             throw new IllegalArgumentException("Charity is required");
         }
@@ -35,7 +35,7 @@ public class Donation {
         return amount;
     }
 
-    public void setAmount(int amount) {
+    public final void setAmount(int amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Amount must be positive");
         }

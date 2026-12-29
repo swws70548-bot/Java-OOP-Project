@@ -11,7 +11,7 @@ public class Charity {
         return name;
     }
 
-    public void setName(String name) {
+    public final void setName(String name) {
         if (name == null || name.length() == 0) {
             throw new IllegalArgumentException("Charity name is required");
         }
@@ -22,7 +22,7 @@ public class Charity {
         return purpose;
     }
 
-    public void setPurpose(String purpose) {
+    public final void setPurpose(String purpose) {
         if (purpose == null || purpose.length() == 0) {
             throw new IllegalArgumentException("Purpose is required");
         }
